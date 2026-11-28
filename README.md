@@ -5,6 +5,20 @@ deep agent that plans a model, generates SysML v2 text, validates it against a r
 kernel, repairs what fails, and streams every stage back to a React chat UI. Approved models
 are stored and retrieved as few-shot context for later turns.
 
+## Screenshots
+
+![Sign in or create an account](docs/screenshots/sign-in.png)
+
+*Sign in — the first account created becomes the administrator.*
+
+![Streaming activity rows during a turn](docs/screenshots/streaming.png)
+
+*A turn in flight: routing intent, the tool rows that ran, and the generation attempt.*
+
+![A validated SysML v2 model](docs/screenshots/app.png)
+
+*A validated model — the streamed SysML, and the `VALID` output panel from the kernel.*
+
 ## What it does
 
 - **Chat with streaming stages** — one `POST /api/threads/{id}/chat` returns SSE with
