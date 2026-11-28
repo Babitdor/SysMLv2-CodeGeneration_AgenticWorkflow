@@ -2436,7 +2436,9 @@ async def index():
     )
 
 
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+# A fresh checkout has no static dir, and StaticFiles raises at import without one.
+if STATIC_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 if __name__ == "__main__":
