@@ -94,10 +94,11 @@ services:
         required: false
     environment:
       # .env is written for the production overlay, so the two values that must
-      # differ in development are pinned here: SYSML_SMOKE=1 would answer every
-      # turn with a canned stream, and SYSML_TRUST_PROXY=1 would believe a
-      # client-supplied X-Forwarded-For from anything on the published port.
-      - SYSML_SMOKE=0
+      # differ in development default here: SYSML_TRUST_PROXY=1 would believe a
+      # client-supplied X-Forwarded-For from anything on the published port, and
+      # SYSML_SMOKE=1 answers every turn with a canned stream, so it stays off
+      # unless .env asks for it (CI turns it on for scripts/smoke.py).
+      - SYSML_SMOKE=${SYSML_SMOKE:-0}
       - SYSML_TRUST_PROXY=0
       - OLLAMA_HOST=http://host.docker.internal:11434
       - SYSML_KERNEL_SERVICE_URL=http://sysml-kernel:8888
